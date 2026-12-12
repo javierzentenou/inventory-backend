@@ -13,5 +13,5 @@ public class Category implements Serializable {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String name;
-    private String descripcion;
+    private String description;
 }
