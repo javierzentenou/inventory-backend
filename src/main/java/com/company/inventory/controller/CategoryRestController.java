@@ -3,6 +3,7 @@ package com.company.inventory.controller;
 import com.company.inventory.model.Category;
 import com.company.inventory.response.CategoryResponseRest;
 import com.company.inventory.services.ICategoryService;
+import org.apache.coyote.Response;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -29,6 +30,12 @@ public class CategoryRestController {
     @PostMapping("/categories")
     public ResponseEntity<CategoryResponseRest> save(@RequestBody Category category){
         ResponseEntity<CategoryResponseRest> response = service.save(category);
+        return response;
+    }
+
+    @PutMapping("/categories/{id}")
+    public ResponseEntity<CategoryResponseRest> update(@RequestBody Category category, @PathVariable Long id){
+        ResponseEntity<CategoryResponseRest> response = service.update(category, id);
         return response;
     }
 }
