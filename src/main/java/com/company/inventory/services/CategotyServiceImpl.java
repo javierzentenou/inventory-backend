@@ -86,6 +86,7 @@ public class CategotyServiceImpl implements ICategoryService{
     }
 
     @Override
+    @Transactional
     public ResponseEntity<CategoryResponseRest> update(Category category, Long id) {
         CategoryResponseRest response = new CategoryResponseRest();
         List<Category> list = new ArrayList<>();
@@ -111,6 +112,21 @@ public class CategotyServiceImpl implements ICategoryService{
             }
         } catch (Exception e) {
             response.setMetadata("Respuesta Not OK", "-1", "Error al actualizar categoria");
+            e.getStackTrace();
+            return new ResponseEntity<CategoryResponseRest>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return new ResponseEntity<CategoryResponseRest>(response, HttpStatus.OK);
+    }
+
+    @Override
+    @Transactional
+    public ResponseEntity<CategoryResponseRest> deleteById(Long id) {
+        CategoryResponseRest response = new CategoryResponseRest();
+        try {
+            categoryDao.deleteById(id);
+            response.setMetadata("Respues Ok", "00", "Registro Eliminado");
+        } catch (Exception e) {
+            response.setMetadata("Respuesta Not OK", "-1", "Error al eliminar");
             e.getStackTrace();
             return new ResponseEntity<CategoryResponseRest>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
